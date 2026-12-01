@@ -19,10 +19,9 @@ fn main() {
     if args.len() == 2 {
         file_name = args[1].clone();
     }
-    
+
     let viskas = read_file(&file_name);
     
-
     let mut mapas = HashMap::new();
 
     for sk in viskas {
