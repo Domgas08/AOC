@@ -1,6 +1,6 @@
 use std::env;
 use std::fs::read_to_string;
-use std::collections::HashSet;
+use std::collections::{HashMap};
 
 
 fn kiek_kvadratu (grid: &Vec<Vec<char>>, turim: Vec<usize>, line_id: usize) -> i32
@@ -48,9 +48,9 @@ fn ribose_ir_hashtag (grid: &Vec<Vec<char>>, a: Point) -> bool
     true
 }
 
-fn gaut_kvadrata (grid: &Vec<Vec<char>>, a: Point, b: Point) -> [HashSet<Point>; 2]
+fn gaut_kvadrata (grid: &Vec<Vec<char>>, a: Point, b: Point) -> [Vec<Point>; 2]
 {
-    let mut rez: [HashSet<Point>; 2] = [HashSet::new(), HashSet::new()];
+    let mut rez: [Vec<Point>; 2] = [Vec::new(), Vec::new()];
 
     let v1 = Point{i: (b.i - a.i), j: (b.j - a.j)};
     let v2 = Point{i: -1 * v1.j, j: v1.i};
@@ -64,11 +64,13 @@ fn gaut_kvadrata (grid: &Vec<Vec<char>>, a: Point, b: Point) -> [HashSet<Point>;
     
     if ribose_ir_hashtag(grid, c) &&  ribose_ir_hashtag(grid, d)
     {
-        let mut temp = HashSet::new();
-        temp.insert(a.clone());
-        temp.insert(b.clone());
-        temp.insert(c.clone());
-        temp.insert(d.clone());
+        let mut temp = Vec::new();
+        temp.push(a.clone());
+        temp.push(b.clone());
+        temp.push(c.clone());
+        temp.push(d.clone());
+
+        temp.sort_by_key(|k| (k.i, k.j));
 
         rez[0] = temp;
     }
@@ -79,11 +81,15 @@ fn gaut_kvadrata (grid: &Vec<Vec<char>>, a: Point, b: Point) -> [HashSet<Point>;
 
     if ribose_ir_hashtag(grid, c) &&  ribose_ir_hashtag(grid, d)
     {
-        let mut temp = HashSet::new();
-        temp.insert(a.clone());
-        temp.insert(b.clone());
-        temp.insert(c.clone());
-        temp.insert(d.clone());
+        let mut temp = Vec::new();
+        temp.push(a.clone());
+        temp.push(b.clone());
+        temp.push(c.clone());
+        temp.push(d.clone());
+
+        temp.sort_by_key(|k| (k.i, k.j));
+
+        
 
         rez[1] = temp;
     }
@@ -109,21 +115,20 @@ fn pasukti_kvadrata (grid: &Vec<Vec<char>>) -> usize
     }
 
 
-    let mut kvadratai: Vec<HashSet<Point>> = Vec::new();
+    let mut kvadratai: HashMap<Vec<Point>, bool> = HashMap::new();
 
     for i in 0 .. all.len(){
         for j in i+1 .. all.len()
         {
             let temp = gaut_kvadrata(&grid, all[i], all[j]);
-            if temp[0].len() == 4 && kvadratai.contains(&temp[0]) == false
+            if temp[0].len() == 4 && *kvadratai.get(&temp[0]).unwrap_or(&false) == false
             {
-
-                kvadratai.push(temp[0].clone());
+                *kvadratai.entry(temp[0].clone()).or_insert(true) = true;
             }
 
-            if temp[1].len() == 4 && kvadratai.contains(&temp[1]) == false
+            if temp[1].len() == 4 && *kvadratai.get(&temp[1]).unwrap_or(&false) == false
             {
-                kvadratai.push(temp[1].clone());
+               *kvadratai.entry(temp[1].clone()).or_insert(true) = true;
             }
             
         }
