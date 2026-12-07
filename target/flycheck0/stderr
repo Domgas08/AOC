@@ -1,3 +1,11 @@
-    Checking itertools v0.15.0
-    Checking day2 v0.1.0 (C:\Users\Domukas\Desktop\advent of code\2026\day2)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.46s
+    Checking day6 v0.1.0 (C:\Users\Domukas\Desktop\advent of code\2026\day6)
+warning: unused dependency `itertools`
+ --> day6\Cargo.toml:7:1
+  |
+7 | itertools = "0.15.0"
+  | ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `itertools`
+warning: `day6` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.94s
